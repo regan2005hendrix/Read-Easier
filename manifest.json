@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Read Easier",
+  "version": "0.3.2",
+  "description": "Adjust web pages in place with reading colors, text controls, a guide, and read aloud.",
+  "permissions": ["storage", "tts"],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Read Easier",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["reader.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
